@@ -1,10 +1,10 @@
 # A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially
 
-[Paper and abstract](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [Full text (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.3/paper.pdf) · [Supplemental Material (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.3/supplement.pdf)
+[Paper and abstract](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [Full text (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.4/paper.pdf) · [Supplemental Material (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.3/supplement.pdf)
 
 This repository contains the Lean 4 proofs and the code for the exact spectral calculations and CPU and GPU simulations reported in the paper.
 
-On an array of weakly coupled Ising squares, a single exchange of bond signs can remove frustration from two squares at fixed bond histogram. We prove that a single unfrustrated square slows checkerboard relaxation by a factor of order $e^{4K}$, where $K$ is the internal bond strength. The spatial mean of the single-spin integrated autocorrelation times grows as $1+f e^{4K}$ when a fraction $f$ of the squares are unfrustrated. These squares form the unique smallest set on which adding four-spin heat baths removes the barrier. We test the coverage rule on up to $1024^2$ spins.
+On an array of weakly coupled Ising squares, exchanging two bond signs can remove frustration from two squares at fixed bond histogram. We prove that a single unfrustrated square slows checkerboard relaxation by a factor of order $e^{4K}$, where $K$ is the internal bond strength. The spatial mean of the single-spin integrated autocorrelation times grows as $1+f e^{4K}$ when a fraction $f$ of the squares are unfrustrated. These squares form the unique smallest set on which adding four-spin heat baths removes the barrier. We test the coverage rule on up to $1024^2$ spins.
 
 ## Lean proofs
 
