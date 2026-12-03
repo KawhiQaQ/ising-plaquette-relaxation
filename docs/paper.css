@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --ink: #192c33;
+  --muted: #45575c;
+  --link: #135b52;
+  --rule: #ccd6d3;
+  --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: white; font: 1.19rem/1.6 var(--serif); }
+.paper { width: min(90%, 77rem); margin: 0 auto; padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+h1, h2, p, figure, ul { margin: 0; }
+h1, h2 { font-weight: 500; }
+h1 { font-size: clamp(2.35rem, 4vw, 4rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+h2 { margin-bottom: .7rem; font-size: clamp(1.65rem, 2.3vw, 2.05rem); line-height: 1.18; letter-spacing: -.023em; }
+header { padding-bottom: 1.6rem; border-bottom: 1px solid var(--rule); }
+.author { margin-top: 1.2rem; font-size: 1.28rem; }
+.affiliation, .date, nav, #code ul { font: 1rem/1.5 var(--sans); }
+.affiliation, .date { color: var(--muted); }
+.date { margin-top: .2rem; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.65rem; margin-top: 1.15rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .17em; }
+a:hover { color: #073b37; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+section { margin-top: clamp(1.8rem, 3vw, 2.6rem); }
+#abstract p { font-size: 1.25rem; }
+p + p { margin-top: .7rem; }
+header p + p { margin-top: 0; }
+sup { font-size: .7em; line-height: 0; }
+figure { margin-top: 1.4rem; }
+figure + figure { margin-top: 2.6rem; }
+.plot { display: block; width: min(100%, 65rem); margin-inline: auto; cursor: zoom-in; }
+.plot img { display: block; width: 100%; height: auto; }
+.plot.single-panel { width: min(100%, 32rem); }
+figcaption { margin-top: .75rem; font-size: 1.05rem; line-height: 1.55; }
+#code { padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+#code ul { padding-left: 1.25rem; }
+#code li + li { margin-top: .25rem; }
+@media (max-width: 40rem) {
+  body, #abstract p { font-size: 1.08rem; }
+  .paper { width: calc(100% - 2.25rem); }
+  nav { column-gap: 1rem; }
+  figure + figure { margin-top: 1.8rem; }
+  figcaption { font-size: 1rem; }
+}

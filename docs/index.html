@@ -10,51 +10,54 @@
   <meta name="citation_author" content="Tan, Hao">
   <meta name="citation_publication_date" content="2026/12/03">
   <meta name="citation_pdf_url" content="https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.2/paper.pdf">
-  <link rel="stylesheet" href="style.css">
-  <script src="lattice.js" defer></script>
+  <link rel="stylesheet" href="paper.css">
 </head>
 <body>
-  <a class="skip" href="#paper">Skip to paper</a>
-  <header class="mast"><div class="wrap mast-inner">
-    <a class="wordmark" href="#paper"><span class="mark" aria-hidden="true"></span>Ising plaquette relaxation</a>
-    <nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#code">Code</a></nav>
-  </div></header>
-  <main class="wrap" id="paper">
-    <div class="hero">
-      <section class="intro" aria-labelledby="title">
-        <h1 id="title">A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially</h1>
-        <p class="byline">Hao Tan</p>
-        <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
-        <p class="preprint-date"><time datetime="2026-12-03">3 December 2026</time></p>
-        <div class="actions">
-          <a class="button" href="preprint/v1.2/paper.pdf" type="application/pdf">Read paper (PDF)</a>
-          <a href="preprint/v1/supplement.pdf" type="application/pdf">Supplemental Material (PDF)</a>
-          <a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation">Code on GitHub</a>
-        </div>
-      </section>
-      <figure class="diagram" aria-labelledby="diagram-title">
-        <div class="diagram-inner">
-          <h2 id="diagram-title">A bond-sign exchange</h2>
-          <div class="switch" role="group" aria-label="Bond-sign configuration" hidden>
-            <button type="button" data-exchanged="false" aria-pressed="false">Before</button>
-            <button type="button" data-exchanged="true" aria-pressed="true">After</button>
-          </div>
-        </div>
-        <canvas id="lattice" width="760" height="400" role="img" aria-label="A patch of twelve four-spin squares. Exchanging two bond signs makes two neighboring squares unfrustrated.">Exchanging two bond signs makes two neighboring squares unfrustrated.</canvas>
-        <div class="legend"><span><i class="line positive"></i>Positive bond</span><span><i class="line negative"></i>Negative bond</span><span><i class="line weak"></i>Weak bond</span></div>
-        <figcaption id="configuration" aria-live="polite">The two highlighted squares have zero and two negative bonds. The exchange preserves the total count of each sign.</figcaption>
-      </figure>
-    </div>
-    <section class="text-row" id="abstract" aria-labelledby="abstract-title">
+  <main class="paper">
+    <header>
+      <h1>A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially</h1>
+      <p class="author">Hao Tan</p>
+      <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
+      <p class="date"><time datetime="2026-12-03">3 December 2026</time></p>
+      <nav aria-label="Paper and supporting materials">
+        <a href="preprint/v1.2/paper.pdf" type="application/pdf">Paper (PDF)</a>
+        <a href="preprint/v1/supplement.pdf" type="application/pdf">Supplemental Material (PDF)</a>
+        <a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation">Code on GitHub</a>
+      </nav>
+    </header>
+
+    <section id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
       <p>On an array of weakly coupled Ising squares, a single exchange of bond signs can remove frustration from two squares at fixed bond histogram. We prove that a single unfrustrated square slows checkerboard relaxation by a factor of order <i>e</i><sup>4<i>K</i></sup>, where <i>K</i> is the internal bond strength. The spatial mean of the single-spin integrated autocorrelation times grows as 1 + <i>f e</i><sup>4<i>K</i></sup> when a fraction <i>f</i> of the squares are unfrustrated. These squares form the unique smallest set on which adding four-spin heat baths removes the barrier. We test the coverage rule on up to 1024<sup>2</sup> spins.</p>
     </section>
-    <section class="text-row resources" id="code" aria-labelledby="code-title">
-      <h2 id="code-title">Proofs &amp; code</h2>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">What sets the relaxation time</h2>
+      <p>The lattice consists of weakly coupled four-spin squares. In the ground state of an isolated frustrated square, flipping one spin can move an unsatisfied bond around the square at zero energy cost. On an unfrustrated square, the first flip breaks two satisfied bonds and costs 4<i>K</i> in internal energy. At zero field, with intersquare couplings bounded in magnitude by <i>w</i> and 4&nbsp;tanh(2<i>w</i>) &lt; 1, one such square already sets the relaxation scale of the whole lattice.</p>
+      <p>A spatial average can hide this slow spin. If only two squares are unfrustrated, their eight spins occupy a fraction 8/<i>L</i><sup>2</sup> of the lattice. A joint draw can reverse all four spins on a square at once. Among schedules that retain the single-site updates and add these four-spin draws, the unfrustrated squares form the unique smallest set that must be refreshed to remove the exponential slowdown.</p>
+    </section>
+
+    <section id="figures" aria-labelledby="figures-title">
+      <h2 id="figures-title">Numerical results</h2>
+      <figure>
+        <a class="plot" href="figures/relaxation.png" aria-label="Open Figure 1 at full resolution"><img src="figures/relaxation.png" width="2100" height="756" alt="Two bond signs are exchanged. The spectral gap then falls with bond strength, and individual spins on the two unfrustrated squares relax much more slowly than the spatial mean."></a>
+        <figcaption><strong>Figure 1. Exchanging two bond signs.</strong> On a 4 × 4 torus at <i>K</i> = 3 and <i>w</i> = 0.04, exact enumeration gives a checkerboard gap of 0.45139 before the exchange and 2.4560 × 10<sup>−5</sup> after it. In the size scan at <i>e</i><sup>4<i>K</i></sup> = <i>L</i>, the eight spins on the unfrustrated squares reached a mean correlation time of 121 ± 13 sweeps at <i>L</i> = 256. The spatial mean was 2.90 ± 0.14 sweeps.</figcaption>
+      </figure>
+      <figure>
+        <a class="plot single-panel" href="figures/density.png" aria-label="Open Figure 2 at full resolution"><img loading="lazy" src="figures/density.png" width="1250" height="958" alt="The mean spin correlation time plotted against one plus the unfrustrated fraction times exp(4K). Contiguous and dispersed arrangements give similar values at each of three coupling strengths."></a>
+        <figcaption><strong>Figure 2. How often a slow spin is sampled.</strong> On a 32 × 32 lattice at <i>w</i> = 0.04, the spatial mean grows as the fraction <i>f</i> of unfrustrated squares increases. Circles and crosses show contiguous and dispersed arrangements. The horizontal axis uses the scale 1 + <i>f e</i><sup>4<i>K</i></sup> from the theorem.</figcaption>
+      </figure>
+      <figure>
+        <a class="plot" href="figures/targeting.png" aria-label="Open Figure 3 at full resolution"><img loading="lazy" src="figures/targeting.png" width="2100" height="709" alt="Energy autocorrelation quickly approaches zero while tagged spins retain memory. With the same two joint draws per sweep, covering both unfrustrated tiles removes the long correlation time of the second tagged spin."></a>
+        <figcaption><strong>Figure 3. A slow spin that the energy misses.</strong> At <i>L</i> = 256 and <i>K</i> = 2.4, the total energy autocorrelation was consistent with zero by lag four. On the same trajectories, both tagged-spin correlations still exceeded 0.998. At <i>L</i> = 1024, redirecting one of two block draws from an odd neighbor to the missed unfrustrated square cut its tagged correlation time from about 7600 sweeps to one.</figcaption>
+      </figure>
+    </section>
+    <section id="code" aria-labelledby="code-title">
+      <h2 id="code-title">Proofs and code</h2>
       <ul>
-        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/formal">Lean 4 proofs</a><p>The main theorem, its corollaries and the kernel replay script.</p></li>
-        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/numerics">Exact spectra and CPU simulations</a><p>Finite-state enumeration, checkerboard sampling and the size and density scans.</p></li>
-        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/gpu">JAX sampling kernels</a><p>Parity detection, targeted four-spin updates and the all-tile block Gibbs baseline.</p></li>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/formal">Lean 4 proofs and kernel replay</a></li>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/numerics">Exact spectra and CPU simulations</a></li>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/gpu">JAX sampling kernels</a></li>
       </ul>
     </section>
   </main>
