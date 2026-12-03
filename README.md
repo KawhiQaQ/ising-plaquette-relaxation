@@ -2,6 +2,8 @@
 
 Source code for *A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially*, by Hao Tan.
 
+[Paper homepage](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [MIT license for the code](LICENSE)
+
 On a periodic square lattice of weakly coupled four-spin tiles, one unfrustrated tile can set the slowest relaxation time. The formal proof relates the checkerboard spectral gap and spin autocorrelation times to the signs of the bonds within each tile. The samplers compare the effect of refreshing selected tiles with single-site sweeps and with a Gibbs update on every tile.
 
 ## Lean proofs

@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --ink: #172d37;
+  --muted: #4c6067;
+  --line: #cfdad8;
+  --teal: #125851;
+  --paper: #fbfcfa;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 var(--sans); }
+a { color: var(--teal); text-underline-offset: .2em; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid #9c431f; outline-offset: 4px; }
+.wrap { width: min(77rem, 90%); margin-inline: auto; }
+.skip { position: absolute; left: .5rem; top: -5rem; padding: .5rem; background: white; z-index: 2; }
+.skip:focus { top: .5rem; }
+.mast { border-bottom: 1px solid var(--line); }
+.mast-inner, nav, .wordmark, footer { display: flex; align-items: center; }
+.mast-inner, footer { justify-content: space-between; }
+.mast-inner { min-height: 4.25rem; }
+nav { gap: clamp(1rem, 3vw, 2.75rem); }
+nav a, .wordmark { color: var(--ink); text-decoration: none; }
+.wordmark { gap: .7rem; font-weight: 650; }
+.mark { width: 1.1rem; height: 1.1rem; border: 2px solid var(--teal); border-top: 3px dashed #ae4829; }
+.hero { display: grid; grid-template-columns: 1.14fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(2.8rem, 6vw, 5rem) 0; }
+h1,h2,p,figure,ul { margin: 0; }
+h1 { font: 500 clamp(2.6rem, 4.35vw, 4.45rem)/1.05 var(--serif); letter-spacing: -.044em; text-wrap: balance; }
+.byline { margin: 1.65rem 0 .2rem; font-size: 1.2rem; font-weight: 620; }
+.affiliation { color: var(--muted); max-width: 30rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-top: 1.55rem; }
+.button { padding: .58rem 1rem; border-radius: .25rem; background: var(--teal); color: white; font-weight: 600; text-decoration: none; }
+.button:hover { background: #0b453f; }
+.diagram { padding: clamp(1rem, 2.2vw, 1.65rem); border: 1px solid #c8d8d1; background: #eff5f1; border-radius: .5rem; }
+.diagram-inner { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.diagram h2 { font: 600 clamp(1.15rem, 1.8vw, 1.5rem)/1.15 var(--serif); }
+.switch { display: inline-flex; padding: 2px; border: 1px solid #b1c5bd; border-radius: .3rem; }
+[hidden] { display: none !important; }
+.switch button { font: 500 .9rem/1.2 var(--sans); padding: .4rem .65rem; border: 0; color: var(--muted); background: transparent; cursor: pointer; border-radius: .15rem; }
+.switch [aria-pressed="true"] { color: white; background: var(--teal); }
+canvas { display: block; width: 100%; height: auto; margin: .65rem 0 .35rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-size: .875rem; }
+.legend span { display: inline-flex; gap: .35rem; align-items: center; }
+.line { width: 1.15rem; border-top: 3px solid #245752; }
+.negative { border-top: 3px dashed #ac4429; }
+.weak { border-top: 2px dotted #798b86; }
+figcaption { border-top: 1px solid var(--line); margin-top: .85rem; padding-top: .75rem; color: #3a504b; line-height: 1.45; min-height: 3.75rem; }
+.text-row { display: grid; grid-template-columns: minmax(11rem, 1fr) 3fr; gap: 2rem; padding: 2.3rem 0; border-top: 1px solid var(--line); scroll-margin: 1rem; }
+.text-row h2 { font: 500 2rem/1.16 var(--serif); letter-spacing: -.03em; }
+#abstract p { max-width: 61ch; font: 400 1.27rem/1.62 var(--serif); }
+sup { font-size: .7em; line-height: 0; }
+.resources ul { list-style: none; padding: 0; }
+.resources li + li { margin-top: 1rem; }
+.resources a { font-weight: 630; }
+.resources p, footer { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 1.35rem 0 1.6rem; font-size: .9rem; }
+@media (max-width: 50rem) {
+  .hero { grid-template-columns: 1fr; }
+  .diagram { max-width: 34rem; width: 100%; }
+  .text-row { grid-template-columns: 1fr; gap: .85rem; }
+}
+@media (max-width: 28rem) {
+  .wrap { width: 91%; }
+  .mast-inner { flex-wrap: wrap; gap: .4rem 1rem; padding: .65rem 0; }
+  .wordmark { font-size: .95rem; }
+  .diagram-inner { flex-wrap: wrap; }
+}

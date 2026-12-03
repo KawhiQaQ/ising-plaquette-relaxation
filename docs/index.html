@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially | Hao Tan</title>
+  <meta name="description" content="Hao Tan's research on how local frustration controls the spectral gap and spin autocorrelations in checkerboard Ising dynamics. Lean proofs and simulation code.">
+  <meta name="author" content="Hao Tan">
+  <link rel="stylesheet" href="style.css">
+  <script src="lattice.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#paper">Skip to paper</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="wordmark" href="#paper"><span class="mark" aria-hidden="true"></span>Ising plaquette relaxation</a>
+    <nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#code">Code</a></nav>
+  </div></header>
+  <main class="wrap" id="paper">
+    <div class="hero">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially</h1>
+        <p class="byline">Hao Tan</p>
+        <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
+        <div class="actions"><a class="button" href="https://github.com/KawhiQaQ/ising-plaquette-relaxation">View code on GitHub</a></div>
+      </section>
+      <figure class="diagram" aria-labelledby="diagram-title">
+        <div class="diagram-inner">
+          <h2 id="diagram-title">A bond-sign exchange</h2>
+          <div class="switch" role="group" aria-label="Bond-sign configuration" hidden>
+            <button type="button" data-exchanged="false" aria-pressed="false">Before</button>
+            <button type="button" data-exchanged="true" aria-pressed="true">After</button>
+          </div>
+        </div>
+        <canvas id="lattice" width="760" height="400" role="img" aria-label="A patch of twelve four-spin squares. Exchanging two bond signs makes two neighboring squares unfrustrated.">Exchanging two bond signs makes two neighboring squares unfrustrated.</canvas>
+        <div class="legend"><span><i class="line positive"></i>Positive bond</span><span><i class="line negative"></i>Negative bond</span><span><i class="line weak"></i>Weak bond</span></div>
+        <figcaption id="configuration" aria-live="polite">The two highlighted squares have zero and two negative bonds. The exchange preserves the total count of each sign.</figcaption>
+      </figure>
+    </div>
+    <section class="text-row" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>On an array of weakly coupled Ising squares, a single exchange of bond signs can remove frustration from two squares at fixed bond histogram. We prove that a single unfrustrated square slows checkerboard relaxation by a factor of order <i>e</i><sup>4<i>K</i></sup>, where <i>K</i> is the internal bond strength. The spatial mean of the single-spin integrated autocorrelation times grows as 1 + <i>f e</i><sup>4<i>K</i></sup> when a fraction <i>f</i> of the squares are unfrustrated. These squares form the unique smallest set on which adding four-spin heat baths removes the barrier. We test the coverage rule on up to 1024<sup>2</sup> spins.</p>
+    </section>
+    <section class="text-row resources" id="code" aria-labelledby="code-title">
+      <h2 id="code-title">Proofs &amp; code</h2>
+      <ul>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/formal">Lean 4 proofs</a><p>The main theorem, its corollaries and the kernel replay script.</p></li>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/numerics">Exact spectra and CPU simulations</a><p>Finite-state enumeration, checkerboard sampling and the size and density scans.</p></li>
+        <li><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/tree/main/gpu">JAX sampling kernels</a><p>Parity detection, targeted four-spin updates and the all-tile block Gibbs baseline.</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><span>Hao Tan</span><a href="https://github.com/KawhiQaQ/ising-plaquette-relaxation/blob/main/LICENSE">Code license · MIT</a></footer>
+</body>
+</html>
