@@ -17,9 +17,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9c431f; outline-offs
 .skip { position: absolute; left: .5rem; top: -5rem; padding: .5rem; background: white; z-index: 2; }
 .skip:focus { top: .5rem; }
 .mast { border-bottom: 1px solid var(--line); }
-.mast-inner, nav, .wordmark, footer { display: flex; align-items: center; }
-.mast-inner, footer { justify-content: space-between; }
-.mast-inner { min-height: 4.25rem; }
+.mast-inner, nav, .wordmark { display: flex; align-items: center; }
+.mast-inner { min-height: 4.25rem; justify-content: space-between; }
 nav { gap: clamp(1rem, 3vw, 2.75rem); }
 nav a, .wordmark { color: var(--ink); text-decoration: none; }
 .wordmark { gap: .7rem; font-weight: 650; }
@@ -47,15 +46,14 @@ canvas { display: block; width: 100%; height: auto; margin: .65rem 0 .35rem; }
 .negative { border-top: 3px dashed #ac4429; }
 .weak { border-top: 2px dotted #798b86; }
 figcaption { border-top: 1px solid var(--line); margin-top: .85rem; padding-top: .75rem; color: #3a504b; line-height: 1.45; min-height: 3.75rem; }
-.text-row { display: grid; grid-template-columns: minmax(11rem, 1fr) 3fr; gap: 2rem; padding: 2.3rem 0; border-top: 1px solid var(--line); scroll-margin: 1rem; }
+.text-row { display: grid; grid-template-columns: clamp(11rem, 18%, 14rem) minmax(0, 1fr); gap: 2rem; padding: 2.3rem 0; border-top: 1px solid var(--line); scroll-margin: 1rem; }
 .text-row h2 { font: 500 2rem/1.16 var(--serif); letter-spacing: -.03em; }
-#abstract p { max-width: 61ch; font: 400 1.27rem/1.62 var(--serif); }
+#abstract p { font: 400 1.27rem/1.62 var(--serif); }
 sup { font-size: .7em; line-height: 0; }
 .resources ul { list-style: none; padding: 0; }
 .resources li + li { margin-top: 1rem; }
 .resources a { font-weight: 630; }
-.resources p, footer { color: var(--muted); }
-footer { border-top: 1px solid var(--line); padding: 1.35rem 0 1.6rem; font-size: .9rem; }
+.resources p { color: var(--muted); }
 @media (max-width: 50rem) {
   .hero { grid-template-columns: 1fr; }
   .diagram { max-width: 34rem; width: 100%; }
