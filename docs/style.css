@@ -29,6 +29,7 @@ h1,h2,p,figure,ul { margin: 0; }
 h1 { font: 500 clamp(2.6rem, 4.35vw, 4.45rem)/1.05 var(--serif); letter-spacing: -.044em; text-wrap: balance; }
 .byline { margin: 1.65rem 0 .2rem; font-size: 1.2rem; font-weight: 620; }
 .affiliation { color: var(--muted); max-width: 30rem; }
+.preprint-date { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-top: 1.55rem; }
 .button { padding: .58rem 1rem; border-radius: .25rem; background: var(--teal); color: white; font-weight: 600; text-decoration: none; }
 .button:hover { background: #0b453f; }
