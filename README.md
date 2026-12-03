@@ -1,6 +1,6 @@
 # A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially
 
-[Paper and abstract](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [Full text (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.4/paper.pdf) · [Supplemental Material (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.3/supplement.pdf)
+[Paper and abstract](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [Full text (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.5/paper.pdf) · [Supplemental Material (PDF)](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.3/supplement.pdf)
 
 This repository contains the Lean 4 proofs and the code for the exact spectral calculations and CPU and GPU simulations reported in the paper.
 
