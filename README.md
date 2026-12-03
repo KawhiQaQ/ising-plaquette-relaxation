@@ -1,7 +1,5 @@
 # A single unfrustrated plaquette can slow checkerboard Ising dynamics exponentially
 
-Hao Tan
-
 [Paper homepage](https://kawhiqaq.github.io/ising-plaquette-relaxation/) · [Preprint PDF](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1.2/paper.pdf) · [Supplemental Material PDF](https://kawhiqaq.github.io/ising-plaquette-relaxation/preprint/v1/supplement.pdf)
 
 ## Abstract
